@@ -76,6 +76,9 @@ module to manage the SELinux mode and policy.
 **NOTE:** On EL 8 and later, the role will use the `update_kernel_param: true` of
 the `selinux` module to update the kernel command line in order to ensure the
 selinux state update is applied and persistent upon reboot.
+Changing `selinux_state` to or from `disabled` is not yet supported on SUSE
+systems, because the role then adds or removes `selinux=0` on the kernel
+command line with the `bootloader` role, which does not support them.
 
 ### selinux_booleans
 
@@ -207,6 +210,11 @@ supported policydb module version on target systems, i.e. on the oldest system.
 
 **Note:** Managing modules is idempotent only on Fedora, and EL 8.6 and later.
 You can manage modules on older releases, but it will not be idempotent.
+
+**Note:** In check mode, the role reports as changed the tasks that would
+install, enable, disable or remove a module, without making those changes. On
+releases where managing modules is not idempotent, check mode reports that a
+module would be installed even when it is already installed.
 
 ### selinux_transactional_update_reboot_ok
 
